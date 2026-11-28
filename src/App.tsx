@@ -1,9 +1,10 @@
 import './App.css'
-import {Suspense, lazy} from "react";
+import {Suspense, lazy, useLayoutEffect} from "react";
 import {Header} from "./layout/header/Header.tsx";
 import Main from "./layout/sections/main/Main.tsx";
 import {Footer} from "./layout/footer/Footer.tsx";
 import {GoTopBtn} from "./components/goTopBtn/GoTopBtn.tsx";
+import {SiteBackground} from "./components/SiteBackground.tsx";
 
 const Projects = lazy(() => import("./layout/sections/Projects/Projects.tsx").then((module) => ({default: module.Projects})));
 const AboutMe = lazy(() => import("./layout/sections/aboutMe/AboutMe.tsx").then((module) => ({default: module.AboutMe})));
@@ -13,8 +14,17 @@ const MyStack = lazy(() => import("./layout/sections/myStack/MyStack.tsx").then(
 const Contact = lazy(() => import("./layout/sections/contact/Contact.tsx").then((module) => ({default: module.Contact})));
 // todo: Сделать нормальную форму в Contact
 function App() {
+    useLayoutEffect(() => {
+        document.documentElement.dataset.appReady = "true";
+        const error = document.getElementById("boot-error");
+        if (error) {
+            error.style.display = "none";
+        }
+    }, []);
+
     return (
         <div className="App">
+            <SiteBackground/>
             <Header/>
             <Main/>
             <Suspense fallback={null}>

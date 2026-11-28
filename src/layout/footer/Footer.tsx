@@ -5,16 +5,19 @@ import {FlexWrapper} from "../../components/wrappers/FlexWrapper.tsx";
 import {theme} from "../../styles/Theme.ts";
 import {wave} from "../../image/svgDataFormat.ts";
 import {useTranslation} from "react-i18next";
+import {ScrollReveal} from "../../components/ScrollReveal";
 
 export const Footer = () => {
     const {t} = useTranslation();
     return (
         <StyledFooter>
             <Container $adaptFooter padding={"80px 0px 73px 0px"}>
+                <ScrollReveal>
                 <FlexWrapper direction="column" justify={"center"} $alignItems={"center"}>
                     <Title>{t("footer.codedBy")}</Title>
                     <SubTittle>{t("footer.rights")} © {new Date().getFullYear()}</SubTittle>
                 </FlexWrapper>
+                </ScrollReveal>
             </Container>
         </StyledFooter>
     );

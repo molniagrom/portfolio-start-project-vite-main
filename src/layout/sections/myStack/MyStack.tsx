@@ -6,6 +6,7 @@ import {useRef} from "react";
 import {motion} from "framer-motion";
 import {useParallax} from "../../../hooks/useParallax";
 import {useTranslation} from "react-i18next";
+import {ScrollReveal} from "../../../components/ScrollReveal";
 
 type ExistingTech = {
     type: "sprite";
@@ -78,16 +79,18 @@ export const MyStack = () => {
         <MyStackStyled>
             <Container padding={"0px 20px"}>
                 <motion.div style={titleParallax.style}>
+                    <ScrollReveal>
                     <ContentText ref={titleRef}>
                         <h2>{t("stack.title")}</h2>
                         <p>{t("stack.subtitle")}</p>
                     </ContentText>
+                    </ScrollReveal>
                 </motion.div>
             </Container>
             <ContentSvg>
                 {techItems.map((tech) => (
+                    <ScrollReveal key={tech.name} stagger={0.06}>
                     <TechLink
-                        key={tech.name}
                         href={technologyLinks[tech.name]}
                         target="_blank"
                         rel="noreferrer"
@@ -110,6 +113,7 @@ export const MyStack = () => {
                             )}
                         </TechCard>
                     </TechLink>
+                    </ScrollReveal>
                 ))}
             </ContentSvg>
         </MyStackStyled>
@@ -122,7 +126,7 @@ const MyStackStyled = styled.section`
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: ${theme.colors.allBg};
+    background-color: transparent;
     color: ${theme.colors.primaryFont};
     gap: 40px;
     padding: 60px 0;

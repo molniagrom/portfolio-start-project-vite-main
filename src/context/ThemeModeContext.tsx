@@ -17,26 +17,29 @@ const STORAGE_KEY = "portfolio-theme";
 
 const ThemeModeContext = createContext<ThemeModeContextValue | null>(null);
 
-export const ThemeModeProvider = ({children}: { children: ReactNode }) => {
-    const [mode, setMode] = useState<ThemeMode>("dark");
-
-    useEffect(() => {
+const getInitialMode = (): ThemeMode => {
+    try {
         const storedMode = window.localStorage.getItem(STORAGE_KEY);
-
         if (storedMode === "light" || storedMode === "dark") {
-            setMode(storedMode);
-            return;
+            return storedMode;
         }
+    } catch {
+        return "dark";
+    }
 
-        const prefersLight =
-            typeof window.matchMedia === "function" &&
-            window.matchMedia("(prefers-color-scheme: light)").matches;
-        setMode(prefersLight ? "light" : "dark");
-    }, []);
+    return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
+};
+
+export const ThemeModeProvider = ({children}: { children: ReactNode }) => {
+    const [mode, setMode] = useState<ThemeMode>(getInitialMode);
 
     useEffect(() => {
         document.documentElement.dataset.theme = mode;
-        window.localStorage.setItem(STORAGE_KEY, mode);
+        try {
+            window.localStorage.setItem(STORAGE_KEY, mode);
+        } catch {
+            return;
+        }
     }, [mode]);
 
     const value = useMemo(

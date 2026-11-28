@@ -13,6 +13,7 @@ import {useRef} from "react";
 import {motion} from "framer-motion";
 import {useParallax} from "../../../hooks/useParallax";
 import {useTranslation, Trans} from "react-i18next";
+import {ScrollReveal} from "../../../components/ScrollReveal";
 
 export const Main = () => {
     const {t, i18n} = useTranslation();
@@ -141,7 +142,7 @@ const ParallaxFlow = styled(motion.div)`
     display: contents;
 `
 
-const WrapperBlur = styled.div`
+const WrapperBlur = styled(ScrollReveal)`
     backdrop-filter: blur(10px);
     background-color: ${theme.colors.heroGlass};
     border-radius: 200px 0;

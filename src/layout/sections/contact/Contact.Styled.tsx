@@ -1,5 +1,6 @@
 import styled, {css} from "styled-components";
 import {theme} from "../../../styles/Theme.ts";
+import {ScrollReveal} from "../../../components/ScrollReveal";
 
 export const ContactUs = styled.section`
     display: flex;
@@ -16,7 +17,7 @@ export const ContactUs = styled.section`
     }
 `;
 
-export const ContactTitle = styled.div`
+export const ContactTitle = styled(ScrollReveal)`
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -137,7 +138,7 @@ export const InfoLogoContent = styled.div`
     }
 `;
 
-export const Colored = styled.div`
+export const Colored = styled(ScrollReveal)`
     display: flex;
     flex-direction: row;
     gap: 22px;
@@ -153,7 +154,7 @@ export const Colored = styled.div`
     }
 `;
 
-export const ContactBlock = styled.div`
+export const ContactBlock = styled(ScrollReveal)`
     background-color: ${theme.colors.secondaryBg};
     padding: 53px 113px 65px 82px;
     display: flex;

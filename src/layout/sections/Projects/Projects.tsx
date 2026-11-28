@@ -6,35 +6,11 @@ import {theme} from "../../../styles/Theme";
 import {Container} from "../../../components/Container";
 import dots from "../../../image/Dots.svg";
 import {circle} from "../../../image/svgDataFormat.ts";
-import {AnimatePresence, motion, useInView} from "framer-motion";
+import {AnimatePresence, motion} from "framer-motion";
+import {ScrollReveal} from "../../../components/ScrollReveal";
 import {projects, ProjectType} from "../../../data/portfolioData.ts";
 import {useParallax} from "../../../hooks/useParallax";
 import {useTranslation} from "react-i18next";
-
-const cardVariants = {
-    hidden: {opacity: 0, y: 40},
-    visible: {opacity: 1, y: 0},
-};
-
-const ScrollRevealCard = ({children}: {children: React.ReactNode}) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const isInView = useInView(ref, {once: true, margin: "-80px"});
-
-    return (
-        <motion.div
-            ref={ref}
-            layout
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            exit={{opacity: 0}}
-            variants={cardVariants}
-            transition={{duration: 0.5, ease: [0.16, 1, 0.3, 1]}}
-            style={{height: "100%"}}
-        >
-            {children}
-        </motion.div>
-    );
-};
 
 export const Projects = (): JSX.Element => {
     const {t} = useTranslation();
@@ -64,8 +40,11 @@ export const Projects = (): JSX.Element => {
         <StyledProjects id="projects">
             <Container maxWidth={"1240px"} padding={"0 15px"}>
                 <motion.div style={titleParallax.style}>
-                    <TitleProject ref={titleRef}>{t("projects.title")}</TitleProject>
+                    <ScrollReveal>
+                        <TitleProject ref={titleRef}>{t("projects.title")}</TitleProject>
+                    </ScrollReveal>
                 </motion.div>
+                <ScrollReveal delay={0.08}>
                 <List className="category-tabs">
                     {filterKeys.map((item) => (
                         <ListItem key={item.key}>
@@ -102,15 +81,16 @@ export const Projects = (): JSX.Element => {
                         </Button>
                     </ListItem>
                 </List>
+                </ScrollReveal>
                 <ScrollWrapper>
                     <GreedWrapper>
                         <AnimatePresence>
                             {filteredWorks.map((item) => (
-                                <ScrollRevealCard key={item.id}>
+                                <ScrollReveal key={item.id} layout stagger={0.08} style={{height: "100%"}}>
                                     <Card
                                         project={item}
                                     />
-                                </ScrollRevealCard>
+                                </ScrollReveal>
                             ))}
                         </AnimatePresence>
                     </GreedWrapper>

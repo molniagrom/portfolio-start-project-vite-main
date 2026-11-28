@@ -22,10 +22,74 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link href="https://db.onlinewebfonts.com/c/c56ea8aca8b3b1f84bcb7365c6ae4af0?family=Kalameh+Bold" rel="stylesheet">
+    <style>
+      :root { color-scheme: dark; background: #222222; color: #ffffff; }
+      :root[data-theme="light"] { color-scheme: light; background: #f4f7fb; color: #162033; }
+      body { margin: 0; min-width: 350px; font-family: Arial, sans-serif; }
+      #boot-loading { visibility: hidden; padding: 40px 24px; text-align: center; animation: show-loading 0s 350ms forwards; }
+      #boot-loading::before { content: ""; display: block; width: 24px; height: 24px; margin: 0 auto 14px; border: 2px solid currentColor; border-right-color: #2157f2; border-radius: 50%; animation: boot-spin 1s linear infinite; }
+      @keyframes show-loading { to { visibility: visible; } }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { #boot-loading::before { animation: none; } }
+      #boot-error { display: none; max-width: 640px; margin: 40px auto; padding: 24px; line-height: 1.6; }
+      #boot-error a, #no-script a { color: #6c92ff; }
+      :root[data-theme="light"] #boot-error a, :root[data-theme="light"] #no-script a { color: #2157f2; }
+      #no-script { max-width: 960px; margin: 40px auto; padding: 0 24px; line-height: 1.6; }
+    </style>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        document.documentElement.dataset.theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+      window.addEventListener("error", function (event) {
+        if (document.documentElement.dataset.appReady === "true") return;
+        if (!(event instanceof ErrorEvent) && !(event.target instanceof HTMLScriptElement)) return;
+        const loading = document.getElementById("boot-loading");
+        const error = document.getElementById("boot-error");
+        if (loading) loading.style.display = "none";
+        if (error) error.style.display = "block";
+      }, true);
+    </script>
     <title>Alina Groza | Frontend Developer Portfolio</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root">
+      <div id="boot-loading" role="status" aria-live="polite">Загружаем портфолио…</div>
+    </div>
+    <div id="boot-error" role="alert">
+      <h1>Не удалось загрузить сайт / The site could not load</h1>
+      <p>Попробуйте обновить страницу. Если ошибка повторится, напишите мне: <a href="mailto:mgrom250@gmail.com">mgrom250@gmail.com</a> или <a href="https://t.me/MolniaG24">Telegram</a>.</p>
+      <p>Please refresh the page. If it still fails, contact me using the links above.</p>
+    </div>
+    <noscript>
+      <style>#boot-loading { display: none; }</style>
+      <main id="no-script">
+        <p>JavaScript is disabled. Project links, contacts, and resume downloads remain available below.</p>
+        <h1>Alina Groza — Frontend Developer</h1>
+        <p>React and TypeScript developer. Responsive interfaces, reusable components, and REST API integrations.</p>
+        <p><a href="/en_cv_alina-groza.pdf" download>Download resume (EN)</a> · <a href="/ru_cv_alina-groza.pdf" download>Скачать резюме (RU)</a></p>
+        <h2>About</h2>
+        <p>I build web applications with React and TypeScript. My portfolio includes team projects and personal applications.</p>
+        <h2>Projects</h2>
+        <ul>
+          <li><strong>MingleHub:</strong> events and meetups with real-time chat and notifications. <a href="https://minglehub.eu/">Live demo</a> · <a href="https://github.com/vmccnc/meetings-web-react">Source code</a></li>
+          <li><strong>Starlions:</strong> a team-built social platform with photo publishing and profile editing. <a href="https://starlionstech.org/">Live demo</a> · <a href="https://github.com/starloinsfront/starlions">Source code</a></li>
+          <li><strong>My Kinopoisk:</strong> movie search, filters, and favorites. <a href="https://my-kinopoisk-mauve.vercel.app/">Live demo</a> · <a href="https://github.com/molniagrom/my_kinopoisk">Source code</a></li>
+          <li><strong>Rick and Morty Explorer:</strong> characters, episodes, and locations. <a href="https://next-app-rick-and-morty-five.vercel.app/">Live demo</a> · <a href="https://github.com/molniagrom/next-app_rick_and_morty">Source code</a></li>
+          <li><strong>Todolist:</strong> a task planner with a Kanban board and calendar. <a href="https://todolist-01-eight.vercel.app/login">Live demo</a> · <a href="https://github.com/molniagrom/todolist-01">Source code</a></li>
+          <li><strong>Music Fun:</strong> an audio player and playlist management. <a href="https://musicfuntanstack-query.vercel.app/">Live demo</a> · <a href="https://github.com/molniagrom/tanstack-query-example">Source code</a></li>
+        </ul>
+        <h2>Technologies</h2>
+        <p>React, TypeScript, Next.js, Redux Toolkit, TanStack Query, Storybook, Socket.IO.</p>
+        <h2>Contact</h2>
+        <p>Chișinău, Moldova · <a href="mailto:mgrom250@gmail.com">mgrom250@gmail.com</a></p>
+        <p><a href="https://t.me/MolniaG24">Telegram</a> · <a href="https://github.com/molniagrom">GitHub</a> · <a href="https://www.linkedin.com/in/alina-groza-655422354/">LinkedIn</a></p>
+      </main>
+    </noscript>
+    <script id="app-entry" type="module" src="/src/main.tsx"></script>
   </body>
 </html>
