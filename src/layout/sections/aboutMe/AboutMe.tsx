@@ -2,8 +2,6 @@ import me from "../../../../public/new_me2.jpg";
 import styled from "styled-components";
 import {Container} from "../../../components/Container.ts";
 import {theme} from "../../../styles/Theme.ts";
-import {HoverableIcon} from "../../../components/icon/HoverableIcon.tsx";
-import {socialLinks} from "../../../data/portfolioData.ts";
 import {useTranslation, Trans} from "react-i18next";
 
 export const AboutMe = () => {
@@ -14,19 +12,6 @@ export const AboutMe = () => {
                 <Layout>
                     <TextColumn>
                         <InfoCard>
-                            <Icons>
-                                {socialLinks.map((link) => (
-                                    <HoverableIcon
-                                        key={link.label}
-                                        href={link.href}
-                                        label={link.label}
-                                        iconId={link.mobileIconId ?? link.iconId}
-                                        viewBox="0 0 33 33"
-                                        width="26px"
-                                        height="26px"
-                                    />
-                                ))}
-                            </Icons>
                             <NameAboutMe><Trans i18nKey="about.name" components={{1: <span/>}}/></NameAboutMe>
                             <Bio>
                                 {t("about.bio")}
@@ -143,18 +128,6 @@ const InfoCard = styled.div`
         max-width: 100%;
         padding: 30px 16px 30px 30px;
         border-radius: 60px 0 60px 0;
-    }
-`;
-
-const Icons = styled.div`
-    display: flex;
-    flex-direction: row;
-    align-self: flex-end;
-    gap: 16px;
-    padding-bottom: 18px;
-
-    @media screen and ${theme.media.mobile} {
-        display: none;
     }
 `;
 

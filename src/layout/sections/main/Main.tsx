@@ -7,8 +7,7 @@ import {Icon} from "../../../components/icon/Icon.tsx";
 import {InputLinkStyled} from "../../../components/AStyled/AStyled.tsx";
 import {Container} from "../../../components/Container.ts";
 import {theme} from "../../../styles/Theme.ts";
-import {HoverableIcon} from "../../../components/icon/HoverableIcon.tsx";
-import {contactDetails, socialLinks} from "../../../data/portfolioData.ts";
+import {contactDetails} from "../../../data/portfolioData.ts";
 import {Link} from "react-scroll";
 import {useRef} from "react";
 import {motion} from "framer-motion";
@@ -130,19 +129,6 @@ export const Main = () => {
                             </FlexWrapper>
                         </WrapperBlur>
                     </FlexWrapper>
-                    <BlueWhite>
-                        {socialLinks.map((link) => (
-                            <HoverableIcon
-                                key={link.label}
-                                href={link.href}
-                                label={link.label}
-                                iconId={link.mobileIconId ?? link.iconId}
-                                viewBox="0 0 31 31"
-                                width={link.label === "Telegram" ? "31px" : "36px"}
-                                height={link.label === "Telegram" ? "31px" : "36px"}
-                            />
-                        ))}
-                    </BlueWhite>
                 </MainSectionWrapper>
             </Container>
         </MainSection>
@@ -210,25 +196,6 @@ export const Name = styled.h2<NamePropsType>`
         font-weight: 400;
         font-size: 15px;
         line-height: 150%;
-    }
-`
-
-const BlueWhite = styled.div`
-    display: flex;
-    flex-direction: column;
-    justify-content: start;
-    position: fixed;
-    bottom: 50px;
-    left: 0;
-    gap: 17px;
-    border-radius: 0 25px 25px 0;
-    background-color: ${theme.colors.primaryBg};
-    outline: 2px solid ${theme.colors.linear};
-    padding: 36px 15px;
-    z-index: 5;
-
-    @media screen and ${theme.media.mobile} {
-        display: none;
     }
 `
 

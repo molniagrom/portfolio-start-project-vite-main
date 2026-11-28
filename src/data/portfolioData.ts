@@ -48,6 +48,12 @@ export const socialLinks: SocialLink[] = [
         iconId: "linkedinColor",
         mobileIconId: "linkedinWhite",
     },
+    {
+        label: "GitHub",
+        href: "https://github.com/molniagrom",
+        iconId: "githubColor",
+        mobileIconId: "githubWhite",
+    },
 ];
 
 const projectItems: ProjectItem[] = [

@@ -23,16 +23,29 @@ beforeEach(async () => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("Portfolio interactions", () => {
-    it.each([Main, AboutMe, Contact])("includes LinkedIn alongside the three existing social links in $name", (Section) => {
-        const {container} = render(<Section/>);
+    it("includes all five social links below the contact form", () => {
+        const {container} = render(<Contact/>);
         const section = within(container);
-        for (const label of ["Instagram", "WhatsApp", "Telegram", "LinkedIn"]) {
+        for (const label of ["Instagram", "WhatsApp", "Telegram", "LinkedIn", "GitHub"]) {
             expect(section.getByRole("link", {name: label})).toBeInTheDocument();
         }
         const linkedIn = section.getByRole("link", {name: "LinkedIn"});
         expect(linkedIn).toHaveAttribute("href", "https://www.linkedin.com/in/alina-groza-655422354/");
         expect(linkedIn).toHaveAttribute("target", "_blank");
         expect(linkedIn).toHaveAttribute("rel", "noreferrer");
+        const github = section.getByRole("link", {name: "GitHub"});
+        expect(github).toHaveAttribute("href", "https://github.com/molniagrom");
+        expect(github).toHaveAttribute("target", "_blank");
+        expect(github).toHaveAttribute("rel", "noreferrer");
+        expect(container.querySelector("form")!.compareDocumentPosition(github) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it.each([Main, AboutMe])("does not display social links in $name", (Section) => {
+        const {container} = render(<Section/>);
+        const section = within(container);
+        for (const label of ["Instagram", "WhatsApp", "Telegram", "LinkedIn", "GitHub"]) {
+            expect(section.queryByRole("link", {name: label})).not.toBeInTheDocument();
+        }
     });
 
     it("downloads the approved PDF for the selected language", async () => {

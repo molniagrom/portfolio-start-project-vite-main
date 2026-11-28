@@ -225,10 +225,14 @@ const ScrollWrapper = styled.div`
 
 const GreedWrapper = styled.div`
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-auto-rows: auto;
     justify-content: center;
     gap: 45px 38px;
+
+    @media screen and ${theme.media.tablet} {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
     @media screen and ${theme.media.mobile} {
         gap: 24px 16px;
