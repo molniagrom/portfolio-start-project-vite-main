@@ -83,26 +83,34 @@
     "projectDetails": {
         "getTogether": {
             "summary": "A platform for discovering and creating events and interest-based meetups.",
-            "contribution": "Developed the chat and notification modules using Socket.IO.",
-            "result": "Real-time communication and notifications within the events platform."
+            "contribution": "Developed client-side real-time chat and notification logic with Socket.IO, message read receipts, and optimistic notification updates with error handling. Implemented password change and account deletion flows using Firebase Authentication.",
+            "result": "Users can receive messages and notifications without reloading the page, see read receipts, and manage their accounts."
         },
         "starlions": {
             "summary": "A team-built platform for communication and sharing photos and information.",
-            "contribution": "Implemented the complete photo publishing flow, including cropping, as well as profile creation and editing.",
-            "result": "Users can prepare and publish photos, create a profile, and update their personal information.",
-            "role": "Frontend Developer · Project Manager"
+            "contribution": "Implemented the client-side photo preparation and publishing flow: image selection, cropping, filters, and uploads via presigned URLs. Connected profile settings to the API and added avatar upload and cropping.",
+            "result": "The develop branch includes photo preparation and submission for publication, profile editing, and avatar updates.",
+            "role": "Frontend Developer"
         },
         "myKinopoisk": {
-            "summary": "A web application for discovering movies and exploring movie information."
+            "summary": "A movie catalog with search, filters, and favorites.",
+            "contribution": "Implemented paginated movie search, genre and rating filters, sorting, and API-backed favorites. Integrated TMDB sign-in: requesting a token, redirecting users to approve access on TMDB, handling the callback, and creating a user session. Added Zod validation for API responses and reusable slider components.",
+            "result": "Users can discover movies matching their preferences, sign in with their TMDB accounts, and manage favorites. The application validates API responses and handles errors."
         },
         "rickAndMorty": {
-            "summary": "A Next.js character explorer for the Rick and Morty universe."
+            "summary": "An explorer for characters, episodes, and locations in the Rick and Morty universe.",
+            "contribution": "Developed episode and location pages with search and detailed information. Added favorites persisted in localStorage, search form validation with React Hook Form and Zod, and UI component stories in Storybook.",
+            "result": "Users can explore the universe and save selected characters, episodes, and locations in their browsers. Favorites are stored locally without cross-device synchronization."
         },
         "todolist": {
-            "summary": "An application for managing task lists."
+            "summary": "A task planner with a Kanban board and calendar.",
+            "contribution": "Implemented client-side email and password authentication through the API: sign-in and sign-out, token persistence, session checks, and CAPTCHA display when requested by the server. Added login form validation, a Kanban board with draggable tasks and columns, calendar views, project management, and avatar upload with cropping.",
+            "result": "Users can sign in, organize tasks by project, move them between columns, and view them by date. Project, Kanban, and profile module data is stored locally in the browser without cross-device synchronization."
         },
         "musicFun": {
-            "summary": "A music application using TanStack Query to manage server data."
+            "summary": "A music application with an audio player and playlist management.",
+            "contribution": "Integrated APIHUB OAuth sign-in: callback handling, exchanging the code for access and refresh tokens through the API, fetching the current user, and sign-out. Enhanced the audio player with playback controls, a queue, shuffle, and repeat. Added track and cover management interfaces, profile sections, and optimistic playlist deletion with rollback on failure.",
+            "result": "Users can sign in through APIHUB and manage playback and their music collections. Playlist deletion is reflected immediately in the interface, with previous data restored if the request fails."
         }
     }
 }

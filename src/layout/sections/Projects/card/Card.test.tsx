@@ -51,13 +51,44 @@ describe("Project details", () => {
     });
 
     it("handles Escape cancellation and supports projects without contribution details", () => {
-        const project = projects.find((item) => !item.contributionKey)!;
+        const project = {...projects[0], contributionKey: undefined, resultKey: undefined};
         render(<Card project={project}/>);
         fireEvent.click(screen.getByRole("button", {name: /See more/}));
         const dialog = screen.getByRole("dialog");
         expect(within(dialog).getByText(i18n.t(project.summaryKey))).toBeInTheDocument();
         fireEvent(dialog, new Event("cancel", {cancelable: true}));
         expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it.each(["ru", "en"])("renders complete translated details for all projects in %s", async (language) => {
+        await i18n.changeLanguage(language);
+        for (const project of projects) {
+            const {unmount} = render(<Card project={project}/>);
+            fireEvent.click(screen.getByRole("button", {name: `${i18n.t("projects.more")}: ${i18n.t(project.titleKey)}`}));
+            const dialog = within(screen.getByRole("dialog", {name: i18n.t(project.titleKey)}));
+            expect(project.contributionKey).toBeDefined();
+            expect(project.resultKey).toBeDefined();
+            for (const key of [project.summaryKey, project.contributionKey!, project.resultKey!]) {
+                expect(i18n.t(key)).not.toBe(key);
+                expect(dialog.getByText(i18n.t(key))).toBeInTheDocument();
+            }
+            expect(dialog.getByText(`${i18n.t("projects.role")}: ${i18n.t(project.roleKey ?? "main.title")}`)).toBeInTheDocument();
+            expect(dialog.queryByText(/Project Manager/)).not.toBeInTheDocument();
+            const technologies = within(dialog.getByRole("list", {name: i18n.t("projects.stack")}));
+            for (const technology of project.stack) {
+                expect(technologies.getByText(technology)).toBeInTheDocument();
+            }
+            unmount();
+        }
+    });
+
+    it.each(["ru", "en"])("describes the verified sign-in methods in %s", async (language) => {
+        await i18n.changeLanguage(language);
+        expect(i18n.t("projectDetails.myKinopoisk.contribution")).toContain("TMDB");
+        expect(i18n.t("projectDetails.musicFun.contribution")).toContain("OAuth");
+        expect(i18n.t("projectDetails.musicFun.contribution")).toContain("APIHUB");
+        expect(i18n.t("projectDetails.todolist.contribution")).toContain(language === "ru" ? "email и паролю" : "email and password");
+        expect(i18n.t("projectDetails.todolist.contribution")).toContain("CAPTCHA");
     });
 
     it("closes on the backdrop but not on content, and restores scrolling on unmount", () => {
