@@ -11,7 +11,7 @@ export type ProjectItem = {
     imageAlt: string;
     type: ProjectType[];
     demoUrl: string;
-    codeUrl: string;
+    codeUrl?: string;
 };
 
 export type ProjectType = "Pet Project" | "Teamwork" | "Commercial";
@@ -136,7 +136,6 @@ const projectItems: ProjectItem[] = [
         imageAlt: "Preview of the Get Together meetings platform",
         type: ["Teamwork", "Commercial"],
         demoUrl: "https://minglehub.eu/",
-        codeUrl: "https://github.com/vmccnc/meetings-web-react",
     },
 ];
 

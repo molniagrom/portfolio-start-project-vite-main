@@ -41,7 +41,7 @@ const ProjectActions = ({project}: {project: ProjectItem}) => {
     return (
         <Actions>
             <a href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`${t("projects.view")}: ${t(project.titleKey)}`}>{t("projects.view")} ↗</a>
-            <a href={project.codeUrl} target="_blank" rel="noreferrer" aria-label={`${t("projects.viewCode")}: ${t(project.titleKey)}`}>{t("projects.viewCode")}</a>
+            {project.codeUrl && <a href={project.codeUrl} target="_blank" rel="noreferrer" aria-label={`${t("projects.viewCode")}: ${t(project.titleKey)}`}>{t("projects.viewCode")}</a>}
         </Actions>
     );
 };
@@ -276,7 +276,7 @@ const Actions = styled.div`
 
     a { color: ${theme.colors.primaryFont}; font-weight: 600; }
     a:first-child { color: ${theme.colors.white}; background: ${theme.colors.accent}; padding: 10px 16px; border-radius: 10px; }
-    a:last-child { text-decoration: underline; text-underline-offset: 4px; }
+    a + a { text-decoration: underline; text-underline-offset: 4px; }
 `;
 
 const Evidence = styled.a`

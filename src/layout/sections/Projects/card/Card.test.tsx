@@ -31,7 +31,7 @@ afterAll(() => {
 
 describe("Project details", () => {
     it("keeps cards compact and shows the project information and links in a dialog", () => {
-        const project = projects.find((item) => item.contributionKey)!;
+        const project = projects.find((item) => item.titleKey === "projects.starlions")!;
         const {container} = render(<Card project={project}/>);
         expect(screen.queryByText(i18n.t(project.summaryKey))).not.toBeInTheDocument();
         fireEvent.click(screen.getByRole("button", {name: /See more/}));
@@ -48,6 +48,35 @@ describe("Project details", () => {
         expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
         expect(document.body.style.overflow).toBe("");
         expect(screen.getByRole("button", {name: /See more/})).toHaveFocus();
+    });
+
+    it("shows only the demo for MingleHub on the card and in its details", () => {
+        const project = projects.find((item) => item.titleKey === "projects.getTogether")!;
+        render(<Card project={project}/>);
+
+        const card = within(screen.getByRole("article"));
+        expect(card.getByRole("link", {name: /Live demo/})).toHaveAttribute("href", "https://minglehub.eu/");
+        expect(card.queryByRole("link", {name: /View code/})).not.toBeInTheDocument();
+
+        fireEvent.click(card.getByRole("button", {name: /See more/}));
+        const dialog = within(screen.getByRole("dialog", {name: i18n.t(project.titleKey)}));
+        expect(dialog.getByRole("link", {name: /Live demo/})).toHaveAttribute("href", "https://minglehub.eu/");
+        expect(dialog.queryByRole("link", {name: /View code/})).not.toBeInTheDocument();
+        expect(dialog.getByText(i18n.t(project.contributionKey!))).toBeInTheDocument();
+    });
+
+    it("keeps the code link for Starlions on the card and in its details", () => {
+        const project = projects.find((item) => item.titleKey === "projects.starlions")!;
+        render(<Card project={project}/>);
+
+        const card = within(screen.getByRole("article"));
+        expect(card.getByRole("link", {name: /Live demo/})).toHaveAttribute("href", project.demoUrl);
+        expect(card.getByRole("link", {name: /View code/})).toHaveAttribute("href", project.codeUrl);
+
+        fireEvent.click(card.getByRole("button", {name: /See more/}));
+        const dialog = within(screen.getByRole("dialog", {name: i18n.t(project.titleKey)}));
+        expect(dialog.getByRole("link", {name: /Live demo/})).toHaveAttribute("href", project.demoUrl);
+        expect(dialog.getByRole("link", {name: /View code/})).toHaveAttribute("href", project.codeUrl);
     });
 
     it("handles Escape cancellation and supports projects without contribution details", () => {

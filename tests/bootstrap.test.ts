@@ -26,6 +26,9 @@ describe("Page bootstrap", () => {
         const page = new JSDOM(html, {url: "https://example.com/"});
 
         expect(page.window.document.querySelector("#no-script")?.textContent).toContain("MingleHub");
+        expect(page.window.document.querySelector('#no-script a[href="https://minglehub.eu/"]')).not.toBeNull();
+        expect(page.window.document.querySelector('#no-script a[href="https://github.com/vmccnc/meetings-web-react"]')).toBeNull();
+        expect(page.window.document.querySelector('#no-script a[href="https://github.com/starloinsfront/starlions"]')).not.toBeNull();
         expect(page.window.document.querySelector('#no-script a[href="mailto:mgrom250@gmail.com"]')).not.toBeNull();
         page.window.close();
     });
